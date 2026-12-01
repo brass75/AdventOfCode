@@ -1,5 +1,5 @@
 from .aoc_lib import mem_trace, solve_problem, timed_call
-from .functions import calculate_polygon_area, quadratic_sequence
+from .functions import calculate_polygon_area, quadratic_sequence, reduce
 from .grid import (
     CARDINAL_DIRECTIONS,
     DIRECTIONS,
@@ -34,4 +34,5 @@ __all__ = [
     'EmptyGrid',
     'CARDINAL_DIRECTIONS',
     'Range',
+    'reduce',
 ]

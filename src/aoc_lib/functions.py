@@ -1,3 +1,7 @@
+from collections.abc import Callable, Iterable, Iterator
+from typing import TypeVar
+
+
 def quadratic_sequence(seq: list[int], x: int) -> int:
     diff1 = seq[1] - seq[0]
     diff2 = seq[2] - seq[1] - diff1
@@ -21,3 +25,17 @@ def calculate_polygon_area(coordinates: list[tuple[int, int]]) -> int:
     """
     x, y = zip(*coordinates)
     return abs(sum((x[i - 1] + x[i]) * (y[i - 1] - y[i]) for i in range(len(coordinates))) // 2)
+
+
+T = TypeVar('T')
+
+
+def reduce[T](func: Callable[[T, T], T], items: Iterable[T]) -> T:
+    iterable: Iterator[T] = iter(items)
+    try:
+        a: T = next(iterable)
+    except StopIteration:
+        raise ValueError('Provided iterable was empty!')
+    for b in iterable:
+        a = func(a, b)
+    return a
