@@ -1,11 +1,14 @@
 import time
 import tracemalloc
 from collections.abc import Callable
-from typing import Any
+from functools import wraps
+from typing import Any, TypeVar
+
+T = TypeVar('T')
 
 
-def timed_call(func: Callable):
-    def time_func(*args, **kwargs):
+def timed_call(func: Callable[..., int]) -> Callable[..., tuple[int, float]]:
+    def time_func(*args: tuple[Any], **kwargs: dict[str, Any]):
         start = time.time()
         rc = func(*args, **kwargs)
         return rc, time.time() - start
@@ -14,11 +17,17 @@ def timed_call(func: Callable):
 
 
 @timed_call
-def _solve_problem(func: Callable, *args, **kwargs):
+def _solve_problem(func: Callable[..., int], *args: tuple[Any, ...], **kwargs: dict[str, Any]) -> int:
     return func(*args, **kwargs)
 
 
-def solve_problem(func: Callable, part: int, test_data: tuple[int, Any] | None, *args, **kwargs):
+def solve_problem(
+    func: Callable[..., int],
+    part: int,
+    test_data: tuple[int, Any] | None,
+    *args: tuple[Any],
+    **kwargs: dict[str, Any],
+):
     result, run_time = _solve_problem(func, *args, *kwargs)
     test_string = ''
     if test_data:
@@ -28,10 +37,11 @@ def solve_problem(func: Callable, part: int, test_data: tuple[int, Any] | None, 
     print(f'Part {part}{test_string}: {result} [elapsed time: {run_time * 1000:.5f}ms]')
 
 
-def mem_trace(func):
+def mem_trace[T](func: Callable[..., T]):
     """Tracer decorator"""
 
-    def wrapper(*args, **kwargs):
+    @wraps
+    def wrapper(*args: tuple[Any, ...], **kwargs: dict[str, Any]) -> T:
         """Tracer Wrapper"""
         tracemalloc.start()
         rc = func(*args, **kwargs)
