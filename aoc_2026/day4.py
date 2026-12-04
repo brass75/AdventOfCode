@@ -1,5 +1,6 @@
-from pathlib import Path
 import re
+from pathlib import Path
+
 from aoc_lib import solve_problem
 
 
@@ -16,6 +17,21 @@ o??v???y
 ??b?????
 ???""")
 
+TEST_INPUT2 = parse_input("""rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r""")
+
 
 def check_barcode(barcode: str) -> int:
     """
@@ -24,30 +40,37 @@ def check_barcode(barcode: str) -> int:
     :param barcode: The mangled barcode
     :return: The length of the smallest barcode
     """
-    for n in range(1, len(barcode)):
+    # We need to loop over the first half because if we don't have a match by then there won't be one.
+    # The range stop is `len(barcode) //2 + 2` because `//` is floor division - rounding down so add 1
+    # to ensure that we handle that. The other 1 is becase the stop for `range` is not inclusive so we
+    # wouldn't actuall hit the end point we want and would miss some cases.
+    for n in range(1, len(barcode) // 2 + 2):
         check_code = barcode + '?' * (n - (len(barcode) % n))
         check = list(barcode[:n])
         if '?' not in check:
+            # If there are no wildcards remaining, we can just use regex to check and see if we've found it.
             pattern = ''.join(f'[{c}?]' for c in check)
             if re.match(rf'^(?:{pattern})+$', check_code):
-                # print(f'Found match. {barcode = } {check = }')
-                return len(check)
+                return n
             continue
         for i, c in enumerate(barcode[n:]):
+            # Can't use regex so we need to inspect characters.
             i %= n
             if c == check[i] or c == '?':
                 continue
             if check[i] == '?':
+                # If the check pattern has a wildcard here let's replace it with the actual letter needed.
                 check[i] = c
                 continue
             break
         else:
-            # print(f'Found match. {barcode = } {check = }')
             return n
     return len(barcode)
 
 
-def solve(barcodes: list[str]) -> int:
+def solve(barcodes: list[str], strip_lines: bool = False) -> int:
+    if strip_lines:
+        return check_barcode(''.join(barcodes))
     return sum(map(check_barcode, barcodes))
 
 
@@ -56,8 +79,8 @@ if __name__ == '__main__':
     expected_1 = [(16, [TEST_INPUT])]  # [(<answer>, [<input>, *part1_args])]
     func_1 = solve
 
-    part2_args = []
-    expected_2 = []  # [<answer>, [(<input>, *part2_args)]]
+    part2_args = [True]
+    expected_2 = [(16, [TEST_INPUT2, True])]  # [<answer>, [(<input>, *part2_args)]]
     func_2 = solve
 
     if expected_1:
