@@ -14,6 +14,4 @@ new-day year day: (mkdir year)
 
 # Run the code for a given day
 run year day:
-  #! /bin/bash
-  cd aoc_{{ year }}
-  uv run --with .. day{{ day }}.py
+  cd aoc_{{ year }} && uv run --with .. day{{ day }}.py
