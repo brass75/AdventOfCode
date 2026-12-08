@@ -118,7 +118,6 @@ F is at 9960,13817
 D is between E and B""")
 
 
-
 def solve(points: dict[str, Point], target: str) -> str:
     x, y = points[target]
     return f'{x},{y}'
@@ -149,7 +148,11 @@ def solve2(points: dict[str, Point], find: str) -> str:
 
         while (p := min(evaluated, default=zees)) < zees:
             pivot = pivots.setdefault(p, evaluated)
-            evaluated = {q: v for q in evaluated | pivot if q != p and (v := evaluated.get(q, 0) - pivot.get(q, 0) * evaluated[p] / pivot[p])}
+            evaluated = {
+                q: v
+                for q in evaluated | pivot
+                if q != p and (v := evaluated.get(q, 0) - pivot.get(q, 0) * evaluated[p] / pivot[p])
+            }
         if line == find:
             return f'{int(evaluated[zees].real)},{int(evaluated[zees].imag)}'
 
