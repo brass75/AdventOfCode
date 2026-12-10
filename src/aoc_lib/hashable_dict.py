@@ -1,4 +1,5 @@
-class HashableDict(dict):
+from collections.abc import Hashable
+class HashableDict(dict[Hashable, Hashable]):
     def __hash__(self):
         return hash(tuple(self.items()))
 

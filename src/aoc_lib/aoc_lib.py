@@ -32,7 +32,7 @@ def solve_problem(
     test_string = ''
     if test_data:
         test, expected = test_data
-        assert result == expected, f'Test {test} for part {part} failed: {expected=} {result=}'
+        assert result == expected, f'Test {test} for part {part} failed: {expected=} {result=} {run_time=}'
         test_string = f' [test {test}]'
     print(f'Part {part}{test_string}: {result} [elapsed time: {run_time * 1000:.5f}ms]')
 

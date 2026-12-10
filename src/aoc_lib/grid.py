@@ -1,7 +1,7 @@
 import functools
-from collections.abc import Callable, Generator, Iterable
+from collections.abc import Callable, Generator, Iterable, dict_items, dict_values, dict_keys
 from heapq import heappop, heappush
-from typing import Any
+from typing import Any, TypeVar
 
 from aoc_lib.hashable_dict import HashableDict
 
@@ -15,6 +15,7 @@ TURNS = {
     'W': 'N',
 }
 
+T = TypeVar('T')
 
 class Point:
     def __init__(self, x, y):
@@ -34,7 +35,7 @@ class Point:
         return self.x, self.y
 
 
-class GridBase:
+class GridBase[T]:
     """Base class for a grid/matrix using a dictionary for storage"""
 
     def __init__(
@@ -51,6 +52,7 @@ class GridBase:
         self.length = len(lines[0]) // char_width
         self.char_width = char_width
         self.ignore = ignore
+        self.grid: HashableDict[tuple[int, int], T]
         if parsed:
             self.grid = HashableDict(parsed)
             return
@@ -90,22 +92,22 @@ class GridBase:
         ]
 
     @property
-    def values(self):
+    def values(self) -> dict_values[T]:
         return self.grid.values()
 
     @property
-    def items(self):
+    def items(self) -> dict_items[tuple[tuple[int, int], T]]:
         return self.grid.items()
 
     @property
-    def coordinates(self):
+    def coordinates(self) -> dict_keys[tuple[int, int]]:
         return self.grid.keys()
 
     @property
     def end(self) -> tuple[int, int]:
         return self.length - 1, self.height - 1
 
-    def get(self, item, default=None):
+    def get(self, item, default: T | None = None) -> T | None:
         return self.grid.get(item, default)
 
     @functools.cache
