@@ -1,5 +1,5 @@
 import functools
-from collections.abc import Callable, Generator, Iterable, dict_items, dict_values, dict_keys
+from collections.abc import Callable, Generator, Iterable, dict_items, dict_keys, dict_values
 from heapq import heappop, heappush
 from typing import Any, TypeVar
 
@@ -16,6 +16,7 @@ TURNS = {
 }
 
 T = TypeVar('T')
+
 
 class Point:
     def __init__(self, x, y):

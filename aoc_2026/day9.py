@@ -1,10 +1,8 @@
 from collections import deque
 from copy import deepcopy
-import dis
-from functools import cache
 from pathlib import Path
 
-from aoc_lib import CARDINAL_DIRECTIONS, GridBase, get_adjacent, solve_problem, direction_deltas
+from aoc_lib import CARDINAL_DIRECTIONS, GridBase, get_adjacent, solve_problem
 
 
 def parse_input(input_: str) -> GridBase[str]:
@@ -171,7 +169,7 @@ def is_valid_circuit(board: GridBase[str], traces: tuple[tuple[int, int]], all_u
 def find_full_board(board: GridBase[str]) -> GridBase[str]:
     traces: tuple[tuple[int, int]] = tuple(point for point, val in board.items if val != '#')
     unmapped = [pt for pt, val in board.items if val == '.']
-    queue = deque[tuple[GridBase[str], tuple[int,int]]]([(deepcopy(board), unmapped[5])])
+    queue = deque[tuple[GridBase[str], tuple[int, int]]]([(deepcopy(board), unmapped[5])])
     added = False
     while queue:
         check_board, next_point = queue.popleft()
@@ -238,8 +236,10 @@ if __name__ == '__main__':
     func_1 = solve
 
     part2_args = []
-    expected_2 = [(662985, [TEST_INPUT, True]),
-                  (2663193, [TEST_INPUT2, True]),]  # [<answer>, [(<input>, *part2_args)]]
+    expected_2 = [
+        (662985, [TEST_INPUT, True]),
+        (2663193, [TEST_INPUT2, True]),
+    ]  # [<answer>, [(<input>, *part2_args)]]
     func_2 = solve
 
     if expected_1:
