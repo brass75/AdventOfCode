@@ -117,15 +117,19 @@ def solve2(instructions: str) -> int:
 
         match parts[:3]:
             case ['acc', '-', n]:
+
                 def transform(x: int, n=int(n)) -> int:
                     return x + n
             case ['acc', '+', n]:
+
                 def transform(x: int, n=int(n)) -> int:
                     return x - n
             case [n, '-', 'acc']:
+
                 def transform(x: int, n=int(n)) -> int:
                     return -(x - n)
             case [n, '+', 'acc']:
+
                 def transform(x: int, n=int(n)) -> int:
                     return x - n
 
@@ -135,13 +139,15 @@ def solve2(instructions: str) -> int:
             comp, val = parts[5], int(parts[6])
 
             if comp == '<':
+
                 def compare(x, n=val):
                     return x < n
             else:
+
                 def compare(x, n=val):
                     return x > n
 
-        transformed:list[range] = []
+        transformed: list[range] = []
         for rng in ids:
             prior = range(transform(rng.start), transform(rng.stop))
             if prior.stop < prior.start:
